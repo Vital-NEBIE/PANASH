@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
     <title>PANASH</title>
 </head>
 <body>
@@ -16,6 +17,7 @@
             <a href="#Accueil">Accueil</a>
             <a href="#Produits">Produits</a>
             <a href="#Contacts">Contacts</a>
+            <a href="#Panier">Panier (<span id="compteur">0</span>)</a>
         </nav>
     </header>
     <main>
@@ -28,35 +30,35 @@
             <div class="grand">
                 
             <div id="catalogue">
-                <article class="produit">
+                <article class="produit" data-prix="5000">
                     <img src="images/shirt1.jpg" alt="T-shirt">
                     <h3>T-shirt en coton bio</h3>
                     <p>5 000FCFA</p>
                     <button class="boutton">Ajouter au panier</button>
                 </article>
 
-                <article class="produit">
+                <article class="produit" data-prix="5000">
                     <img src="images/chemise.jpg" alt="Chemises en lain ">
-                     <h3>Chemise en lin</h3>
+                     <h3 id="salut">Chemise en lin</h3>
                     <p>5 000FCFA</p>
                     <button class="boutton">Ajouter au panier</button>
                 </article>
 
-                <article class="produit">
+                <article class="produit" data-prix="8000">
                     <img src="images/sneaker.jpg" alt="Basquets Urbaines ">
                      <h3>Air force noir</h3>
                     <p>8 000FCFA</p>
                     <button class="boutton">Ajouter au panier</button>
                 </article>
                 
-                <article class="produit">
+                <article class="produit" data-prix="15000">
                     <img src="images/jean.jpg" alt="Basquets Urbaines ">
                      <h3>pull en jean</h3>
                     <p>15 000FCFA</p>
                     <button class="boutton">Ajouter au panier</button>
                 </article>
                 
-                <article class="produit">
+                <article class="produit" data-prix="5000">
                     <img src="images/pantalon.jpg" alt="Basquets Urbaines ">
                      <h3>Jean baggy</h3>
                     <p>5 000FCFA</p>
@@ -64,77 +66,77 @@
                    
                 </article>
                 
-                <article class="produit">
+                <article class="produit" data-prix="8000">
                     <img src="images/pull.jpg" alt="Basquets Urbaines ">
                      <h3>Pull en laine</h3>
                      <p>8 000FCFA</p>
                      <button class="boutton">Ajouter au panier</button>
                 </article>
             
-                <article class="produit">
+                <article class="produit" data-prix="12000">
                     <img src="images/shoes1.jpg" alt="Basquets Urbaines ">
                      <h3>Air force blanches</h3>
                      <p>12 000FCFA</p>
                     <button class="boutton">Ajouter au panier</button>
                 </article>
 
-                <article class="produit">
+                <article class="produit" data-prix="13000">
                     <img src="images/shoes2.jpg" alt="Basquets Urbaines ">
                      <h3>Jordan 1</h3>
                      <p>13 000FCFA</p>
                      <button class="boutton">Ajouter au panier</button>
                 </article>
 
-                <article class="produit">
+                <article class="produit" data-prix="5000">
                      <img src="images/casquette1.jpg" alt="Basquets Urbaines ">
                      <h3>casquette New Era</h3>
                      <p>5 000FCFA</p>
                      <button class="boutton">Ajouter au panier</button>
                 </article>
 
-                <article class="produit">
+                <article class="produit" data-prix="3000">
                     <img src="images/casquette2.jpg" alt="Basquets Urbaines ">
                     <h3>Casquette blanche</h3>
                     <p>3 000FCFA</p>
                     <button class="boutton">Ajouter au panier</button>
                 </article>
 
-                <article class="produit">
+                <article class="produit" data-prix="2000">
                     <img src="images/chaine1.jpg" alt="Basquets Urbaines ">
                     <h3>Chaine en acier</h3>
                     <p>2 000FCFA</p>
                     <button class="boutton">Ajouter au panier</button>
                 </article>
 
-                <article class="produit">
+                <article class="produit" data-prix="2000">
                     <img src="images/chaine2.jpg" alt="Basquets Urbaines ">
                     <h3>chaine dorée en acier</h3>
                     <p>2 000FCFA</p>
                     <button class="boutton">Ajouter au panier</button>
                 </article>
 
-                <article class="produit">
+                <article class="produit" data-prix="10000">
                     <img src="images/montre1.jpg" alt="Basquets Urbaines ">
                     <h3>Montre Seiko</h3>
                     <p>10 000FCFA</p>
                     <button class="boutton">Ajouter au panier</button>
                 </article>
 
-                <article class="produit">
+                <article class="produit" data-prix="10000">
                     <img src="images/montre2.jpg" alt="Basquets Urbaines ">
                     <h3>Montre Timex</h3>
                     <p>10 000FCFA</p>
                     <button class="boutton">Ajouter au panier</button>
                 </article>
 
-                <article class="produit">
+                <article class="produit" data-prix="20000">
                     <img src="images/paire1.jpg" alt="Basquets Urbaines ">
                     <h3>Mocassin cuir cognac</h3>
                     <p>20 000FCFA</p>
                     <button class="boutton">Ajouter au panier</button>
                 </article>
 
-                <article class="produit">
+                <article class="produit" data-prix="20000">
                     <img src="images/paire2.jpg" alt="Basquets Urbaines ">
                     <h3>Richelieu cuir Brogue</h3>
                     <p>20 000FCFA</p>
@@ -142,28 +144,28 @@
 
                 </article>
 
-                <article class="produit">
+                <article class="produit" data-prix="12000">
                     <img src="images/sac1.jpg" alt="Basquets Urbaines ">
                     <h3>Sac à dos cuir noir</h3>
                     <p>12 000FCFA</p>
                     <button class="boutton">Ajouter au panier</button>
                 </article>
 
-                <article class="produit">
+                <article class="produit" data-prix="15000">
                     <img src="images/sac2.jpg" alt="Basquets Urbaines ">
                     <h3>Sac à dos Bleu Marine</h3>
                     <p>15 000FCFA</p>
                     <button class="boutton">Ajouter au panier</button>
                 </article>
 
-                <article class="produit">
+                <article class="produit" data-prix="6000">
                     <img src="images/sacoche.jpg" alt="Basquets Urbaines ">
                     <h3>Sacoche noire</h3>
                     <p>6 000FCFA</p>
                     <button class="boutton">Ajouter au panier</button>
                 </article>
 
-                <article class="produit">
+                <article class="produit" data-prix="6000">
                     <img src="images/sandale1.jpg" alt="Basquets Urbaines ">
                      <h3>Sandales Cuir Liège</h3>
                     <p>6 000FCFA</p>
@@ -171,12 +173,19 @@
                 </article>
             </div>
         </section>
+        <section id="panier">
+            <h2>Mon panier</h2>
+            <ul id="liste_panier"></ul>
+            <p>Total : <span id="total">0</span> FCFA </p>
+            <button id="commander">Commander par WhatsApp</button>
+            <button id="vider">vider le panier</button>
+        </section>
         
     </main>
     <footer id="Contacts">
         <div class="dernier">
              <div class="contacts">
-            <p class="haut"><a href="tele:+22600000000"> Appelez-nous</a></p>        
+            <p class="haut"><a href="tel:+22600000000"> Appelez-nous</a></p>        
             <p class="haut"><a href="mailto:jojo24@gmail.com">Envoyez-nous un mail</a></p>
            <p class="haut"><a href="https://wa.me/00000000">Ecrivez-nous sur WhatsApp</a></p>
           
@@ -187,6 +196,7 @@
        
         
     </footer>
+    
     
 </body>
 </html>

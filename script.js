@@ -1,0 +1,104 @@
+let wap = document.querySelectorAll(".boutton");
+let panier = JSON.parse(localStorage.getItem('panier')) || [];
+let listpan = document.getElementById('liste_panier');
+let vartotal = document.getElementById('total');
+const compteur = document.getElementById('compteur');
+let bntvider = document.getElementById('vider');
+wap.forEach(function (but) {
+    but.addEventListener('click', function () {
+        let carte = but.closest(".produit");
+        let nom = carte.querySelector('h3').textContent;
+        let prix = Number(carte.dataset.prix);
+
+        let existant = panier.find(function (article) {
+            return article.nom === nom;
+
+
+        });
+        if (existant) {
+            existant.quantite = existant.quantite + 1;
+        }
+        else {
+            let tab = { nom: nom, prix: prix, quantite: 1 };
+            panier.push(tab);
+
+        }
+        afficher_panier();
+        console.log(panier);
+    })
+})
+function afficher_panier() {
+    listpan.textContent = "";
+    let total = 0;
+    let nbarticles = 0;
+    panier.forEach(function (parcour, indice) {
+        let liste = document.createElement('li');
+
+        liste.textContent = parcour.nom + ' - ' + (parcour.prix * parcour.quantite) + 'FCFA';
+        listpan.appendChild(liste);
+        total = total + (parcour.prix * parcour.quantite);
+        let sous = document.createElement('button');
+        sous.textContent = '-';
+        liste.appendChild(sous);
+        sous.addEventListener('click', function () {
+            if (parcour.quantite > 1) {
+                parcour.quantite = parcour.quantite - 1;
+
+            }
+            else {
+                panier.splice(indice, 1);
+            }
+            afficher_panier();
+        })
+        let comp = document.createElement('span');
+        comp.textContent = parcour.quantite;
+        liste.appendChild(comp);
+        let ajout = document.createElement('button');
+        ajout.textContent = '+';
+        liste.appendChild(ajout);
+        ajout.addEventListener('click', function () {
+            parcour.quantite = parcour.quantite + 1;
+            afficher_panier();
+        })
+        
+
+        let supp = document.createElement('button');
+        supp.textContent = 'supprimer';
+        liste.appendChild(supp);
+        supp.addEventListener('click', function () {
+            panier.splice(indice, 1);
+            afficher_panier();
+        })
+        nbarticles = nbarticles + parcour.quantite;
+
+    })
+
+
+    vartotal.textContent = total;
+    compteur.textContent = nbarticles;
+    localStorage.setItem('panier', JSON.stringify(panier));
+}
+bntvider.addEventListener('click', function () {
+    panier.length = 0;
+    afficher_panier();
+})
+afficher_panier();
+let btncommander = document.getElementById('commander');
+btncommander.addEventListener('click', function(){
+    if(panier.length===0){
+        console.log('votre panier est vide');
+        return;
+    }
+    let message = 'Bonjour je souhaite commander :\n';
+    let totalcommande = 0;
+    panier.forEach(function(argent){
+        let prixligne = argent.prix * argent.quantite;
+        message = message + argent.quantite + ' x ' + argent.nom + ' - ' + prixligne + ' FCFA\n';
+        totalcommande = totalcommande + prixligne;
+
+    })
+    message = message + '\nTotal: ' + totalcommande + ' FCFA ';
+    const numero = 22675807039;
+    const lien = 'https://wa.me/' + numero + '?text=' + encodeURIComponent(message);
+    window.open(lien, '_blank');
+})
