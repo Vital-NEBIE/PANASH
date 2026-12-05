@@ -4,6 +4,8 @@ let listpan = document.getElementById('liste_panier');
 let vartotal = document.getElementById('total');
 const compteur = document.getElementById('compteur');
 let bntvider = document.getElementById('vider');
+let filt = document.querySelectorAll(".filtre");
+let doc = document.querySelectorAll(".produit");
 wap.forEach(function (but) {
     but.addEventListener('click', function () {
         let carte = but.closest(".produit");
@@ -102,3 +104,26 @@ btncommander.addEventListener('click', function(){
     const lien = 'https://wa.me/' + numero + '?text=' + encodeURIComponent(message);
     window.open(lien, '_blank');
 })
+filt.forEach(function(tre){
+    
+    tre.addEventListener('click', function(){
+        let choix = tre.dataset.filtre;
+
+        doc.forEach(function(duit){
+            if(choix === 'tout' || duit.dataset.categorie ===  choix){
+                duit.style.display = '';
+            }
+            else{
+                duit.style.display = 'none';
+            }
+        })
+        filt.forEach(function(bonj){
+            bonj.classList.remove('actif');
+
+        })
+        tre.classList.add('actif');
+
+    })
+
+})
+
