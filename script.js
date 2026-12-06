@@ -6,6 +6,7 @@ const compteur = document.getElementById('compteur');
 let bntvider = document.getElementById('vider');
 let filt = document.querySelectorAll(".filtre");
 let doc = document.querySelectorAll(".produit");
+let search = document.getElementById('rechercher');
 wap.forEach(function (but) {
     but.addEventListener('click', function () {
         let carte = but.closest(".produit");
@@ -126,4 +127,47 @@ filt.forEach(function(tre){
     })
 
 })
+search.addEventListener('input', function(){
+    let texte = search.value.toLowerCase();
+    doc.forEach(function(rech){
+        let name = rech.querySelector('h3').textContent.toLowerCase();
+        if(name.includes(texte)){
+            rech.style.display = '';
+        }
+        else{
+            rech.style.display = 'none';
+        }
+        
+    })
+})
+let categorieactive = 'tout';
+let texterecherche = '';
+function afficher_filtre(){
+    doc.forEach(function(coex){
+        let nom = coex.querySelectorAll('h3').textContent.toLowerCase();
+        let bonnecategorie = categorieactive === 'tout' || coex.dataset.categorie  === categorieactive;
+        let bonnom = nom.includes(texterecherche);
+        if(bonnecategorie && bonnom){
+            coex.style.display = '';
+        }
+        else{
+            coex.style.display = 'none';
+        }
 
+    })
+}
+filt.forEach(function(tre){
+    tre.addEventListener('click', function(){
+        categorieactive = tre.dataset.filtre;
+        filt.forEach(function(autre){
+            autre.classList.remove(actif);
+
+        })
+        tre.classList.add('actif');
+        afficher_filtre();
+    })
+})
+search.addEventListener('input', function(){
+    texterecherche = search.value.toLowerCase();
+    afficher_filtre();
+})
