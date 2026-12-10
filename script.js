@@ -171,3 +171,28 @@ search.addEventListener('input', function(){
     texterecherche = search.value.toLowerCase();
     afficher_filtre();
 })
+let selecttri = document.getElementById('tri');
+let catalog = document.getElementById('catalogue');
+let ordre_initial = Array.from('doc');
+selecttri.addEventListener('change', function(){
+let choix = selecttri.value;
+let liste = Array.from(doc);
+
+if(choix === 'croissant'){
+    liste.sort(function(a, b){
+        return Number(a.dataset.prix) - Number(b.dataset.prix);
+    })
+}
+else if(choix === 'decroissant'){
+    liste.sort(function(a, b){
+        return Number(b.dataset.prix) - Number(a.dataset.prix);
+    })
+}
+else{
+    liste = ordre_initial;
+}
+liste.forEach(function(sec_produit){
+    catalog.appendChild(sec_produit);
+
+})
+})
