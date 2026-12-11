@@ -27,6 +27,7 @@ wap.forEach(function (but) {
 
         }
         afficher_panier();
+        afficher_toast('produit ajouté au panier');
         console.log(panier);
     })
 })
@@ -196,3 +197,13 @@ liste.forEach(function(sec_produit){
 
 })
 })
+function afficher_toast(texte){
+    let toast = document.createElement('div');
+    toast.classList.add('toast');
+    toast.textContent = texte;
+    document.body.appendChild(toast);
+
+    setTimeout(function(){
+        toast.remove();
+    }, 2000);
+}

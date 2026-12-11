@@ -189,3 +189,16 @@ header > p{
     font-weight: bold;
     text-shadow: 0 2px 6px rgba(0, 0, 0, .5);
 }
+.toast{
+position: fixed;
+left: 50%;
+transform: translateX(-50%);
+bottom: 24px;
+background: #3e2415; 
+color: #f5e9d3; 
+padding: 14px 20px; 
+border-radius: 14px;
+border-left: 5px solid #d9b27c;
+box-shadow: 0 8px 20px rgba(0,0,0,.3);
+z-index: 10;
+}
