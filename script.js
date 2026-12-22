@@ -1,11 +1,13 @@
+//selection des elements de la page
 let boutons_Ajouter = document.querySelectorAll(".boutton");
-let panier = JSON.parse(localStorage.getItem('panier')) || [];
-let listpan = document.getElementById('liste_panier');
+
+
 let vartotal = document.getElementById('total');
 const compteur = document.getElementById('compteur');
-let bntvider = document.getElementById('vider');
+
 let boutons_Categories = document.querySelectorAll(".filtre");
 let produits = document.querySelectorAll(".produit");
+//ajout d'un produit au panier
 let search = document.getElementById('rechercher');
 boutons_Ajouter.forEach(function (but) {
     but.addEventListener('click', function () {
@@ -31,6 +33,9 @@ boutons_Ajouter.forEach(function (but) {
         
     })
 })
+//panier : donnees et affichage
+let listpan = document.getElementById('liste_panier');
+let panier = JSON.parse(localStorage.getItem('panier')) || [];
 function afficher_panier() {
     listpan.textContent = "";
     let total = 0;
@@ -101,6 +106,8 @@ function afficher_panier() {
     compteur.textContent = nbarticles;
     localStorage.setItem('panier', JSON.stringify(panier));
 }
+//vider le panier
+let bntvider = document.getElementById('vider');
 bntvider.addEventListener('click', function () {
     panier.length = 0;
     afficher_panier();
@@ -160,6 +167,7 @@ search.addEventListener('input', function(){
         
     })
 })
+//filtre par categorie et recherche
 let categorieactive = 'tout';
 let texterecherche = '';
 function afficher_filtre(){
@@ -187,6 +195,7 @@ boutons_Categories.forEach(function(bouton_categorie){
         afficher_filtre();
     })
 })
+//tri par pri
 search.addEventListener('input', function(){
     texterecherche = search.value.toLowerCase();
     afficher_filtre();
@@ -216,6 +225,7 @@ liste.forEach(function(sec_produit){
 
 })
 })
+//notification(toast)
 function afficher_toast(texte){
     let toast = document.createElement('div');
     toast.classList.add('toast');
@@ -226,6 +236,7 @@ function afficher_toast(texte){
         toast.remove();
     }, 2000);
 }
+//menu burger
 const burger = document.getElementById('burger');
 const menu = document.getElementById('menu');
 
