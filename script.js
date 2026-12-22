@@ -28,7 +28,7 @@ boutons_Ajouter.forEach(function (but) {
         }
         afficher_panier();
         afficher_toast('produit ajouté au panier');
-        console.log(panier);
+        
     })
 })
 function afficher_panier() {
