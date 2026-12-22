@@ -37,12 +37,12 @@ function afficher_panier() {
     let nbarticles = 0;
     panier.forEach(function (parcour, indice) {
         let liste = document.createElement('li');
-
-        liste.textContent = parcour.nom + ' - ' + (parcour.prix * parcour.quantite) + 'FCFA';
-        listpan.appendChild(liste);
-        total = total + (parcour.prix * parcour.quantite);
+        let nomspan = document.createElement('span');
+        nomspan.textContent = parcour.nom;
+        nomspan.classList.add('nom');
         let sous = document.createElement('button');
         sous.textContent = '-';
+        sous.classList.add('btn-qte');
         liste.appendChild(sous);
         sous.addEventListener('click', function () {
             if (parcour.quantite > 1) {
@@ -54,20 +54,24 @@ function afficher_panier() {
             }
             afficher_panier();
         })
-        let comp = document.createElement('span');
+         let comp = document.createElement('span');
         comp.textContent = parcour.quantite;
         liste.appendChild(comp);
-        let ajout = document.createElement('button');
+         let ajout = document.createElement('button');
         ajout.textContent = '+';
+        ajout.classList.add('btn-qte');
         liste.appendChild(ajout);
         ajout.addEventListener('click', function () {
             parcour.quantite = parcour.quantite + 1;
             afficher_panier();
         })
-        
+         let prixspan = document.createElement('span');
+        prixspan.textContent = (parcour.prix * parcour.quantite) + ' FCFA';
+        prixspan.classList.add('prix-linge');
 
         let supp = document.createElement('button');
         supp.textContent = 'supprimer';
+        supp.classList.add('supprimer');
         liste.appendChild(supp);
         supp.addEventListener('click', function () {
             panier.splice(indice, 1);
@@ -75,6 +79,21 @@ function afficher_panier() {
         })
         nbarticles = nbarticles + parcour.quantite;
 
+        
+        
+        liste.appendChild(nomspan);
+        liste.appendChild(sous);
+        liste.appendChild(comp);
+        liste.appendChild(ajout);
+        liste.appendChild(prixspan);
+        liste.appendChild(supp);
+        listpan.appendChild(liste);
+        total = total + (parcour.prix * parcour.quantite);
+        
+       
+       
+
+        
     })
 
 
@@ -145,7 +164,7 @@ let categorieactive = 'tout';
 let texterecherche = '';
 function afficher_filtre(){
     doc.forEach(function(coex){
-        let nom = coex.querySelectorAll('h3').textContent.toLowerCase();
+        let nom = coex.querySelector('h3').textContent.toLowerCase();
         let bonnecategorie = categorieactive === 'tout' || coex.dataset.categorie  === categorieactive;
         let bonnom = nom.includes(texterecherche);
         if(bonnecategorie && bonnom){
@@ -161,7 +180,7 @@ filt.forEach(function(tre){
     tre.addEventListener('click', function(){
         categorieactive = tre.dataset.filtre;
         filt.forEach(function(autre){
-            autre.classList.remove(actif);
+            autre.classList.remove('actif');
 
         })
         tre.classList.add('actif');
@@ -207,3 +226,39 @@ function afficher_toast(texte){
         toast.remove();
     }, 2000);
 }
+const burger = document.getElementById('burger');
+const menu = document.getElementById('menu');
+
+burger.addEventListener('click', function(){
+    menu.classList.toggle('ouvert');
+});
+const tiroir = document.getElementById('panier');
+const fond = document.getElementById('fond');
+const lienpanier = document.getElementById('lien-panier');
+const fermer = document.getElementById('fermer');
+const men_u = document.getElementById('men_u');
+
+function ouvrir_panier() {
+    menu.classList.remove('ouvert');
+    tiroir.classList.add('ouvert');
+    fond.classList.add('ouvert');
+}
+
+function fermer_panier() {
+    tiroir.classList.remove('ouvert');
+    fond.classList.remove('ouvert');
+}
+
+lienpanier.addEventListener('click', function (event) {
+    event.preventDefault();
+    ouvrir_panier();
+});
+
+fermer.addEventListener('click', fermer_panier);
+fond.addEventListener('click', fermer_panier);
+
+document.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape') {
+        fermer_panier();
+    }
+});

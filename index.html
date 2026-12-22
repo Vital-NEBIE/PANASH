@@ -8,46 +8,63 @@
     <title>PANASH</title>
 </head>
 <body>
-    <header class="image" id="Accueil">
-        <h1>PANASH</h1>
-        <p>L'élégance au quotidien</p>
-         <a class="coll" href="#collection">Voir la collection</a>
-        <nav>
+    <header class="navbar" >
+        <div class="logo">PANASH</div>
+         <nav id="menu">
            
             <a href="#Accueil">Accueil</a>
             <a href="#Produits">Produits</a>
             <a href="#Contacts">Contacts</a>
-            <a href="#Panier">Panier (<span id="compteur">0</span>)</a>
+            <a href="#Panier" id="lien-panier">Panier (<span id="compteur">0</span>)</a>
             <input type="text" id="rechercher" placeholder="Rechercher un produit">
         </nav>
+        
+        <button id="burger">&#9776</button>
+        
     </header>
+    
+    <section class="image" id="Accueil" >
+        <h1>PANASH</h1>
+        <p>L'élégance au quotidien</p>
+         <a class="coll" href="#collection">Voir la collection</a>
+         
+
+    </section>
+    
     <main>
         <section id="categories">
             <h2>Nos categories</h2>
             <div class="cats">
-                <div class="filtre" data-filtre="vetements">
-                    <img src="images/vetements.jpg" alt="">
+                <button class="filtre" data-filtre="tout">Tout</button>
+
+                <button class="filtre" data-filtre="vetements">
                     <span>vetements</span>
-                </div>
-                <div class="filtre" data-filtre="accessoires">
-                    <img src="images/accessoires.jpg" alt="">
+                </button>
+                <button class="filtre" data-filtre="accessoires">
+            
                     <span>accessoires</span>
-                </div>
-                <div class="filtre" data-filtre="chaussures">
-                    <img src="images/chaussures.jpg" alt="">
+                </button>
+                <button class="filtre" data-filtre="chaussures">
+    
                     <span>chaussures</span>
-                </div> 
+                </button> 
+                
+                
             </div>
-            <button class="filtre" data-filtre="tout">Voir tout</button>
+            
         </section>
-        <select name="" id="tri">
-            <option value="defaut">Trier : pertinence</option>
+       
+            <h2 class="millieu" id="Produits">Nos produits</h2>
+             <div class="barre-tri">
+            <label for="tri">Trier par</label>
+             <select name="" id="tri">
+            <option value="defaut">: pertinence</option>
             <option value="croissant">Prix croissant</option>
             <option value="decroissant">Prix decroissant</option>
         </select>
         
-            <h2 class="millieu" id="Produits">Collection PANASH</h2>
-        <p class="millieu">Découvrez notre sélection pour homme</p>
+        </div>
+        
 
         
         <section id="Produits">
@@ -197,29 +214,61 @@
                 </article>
             </div>
         </section>
-        <section id="panier">
-            <h2>Mon panier</h2>
-            <ul id="liste_panier"></ul>
-            <p>Total : <span id="total">0</span> FCFA </p>
-            <button id="commander">Commander par WhatsApp</button>
-            <button id="vider">vider le panier</button>
-        </section>
+       
         
     </main>
-    <footer id="Contacts">
-        <div class="dernier">
-             <div class="contacts">
-            <p class="haut"><a href="tel:+22600000000"> Appelez-nous</a></p>        
-            <p class="haut"><a href="mailto:jojo24@gmail.com">Envoyez-nous un mail</a></p>
-           <p class="haut"><a href="https://wa.me/00000000">Ecrivez-nous sur WhatsApp</a></p>
-          
+    <section id="Contacts" class="contact">
+    <h2>Contactez-nous</h2>
+    <p class="contact-intro">Une question, une commande ? Écrivez-nous.</p>
+
+    <div class="contact-cartes">
+        <div class="carte-contact">
+            <h3>WhatsApp</h3>
+            <p>+226 00000000</p>
         </div>
+        <div class="carte-contact">
+            <h3>Email</h3>
+            <p>panash@gmail.com</p>
+        </div>
+        <div class="carte-contact">
+            <h3>Adresse</h3>
+            <p>Bobo-Dioulasso, Burkina Faso</p>
+        </div>
+        <div class="carte-contact">
+            <h3>Horaires</h3>
+            <p>Lun - Sam, 8h - 19h</p>
+        </div>
+    </div>
+
+    <div class="contact-actions">
+        <a class="btn-whatsapp" href="https://wa.me/226XXXXXXXX?text=Bonjour%20Panash" target="_blank">Commander sur WhatsApp</a>
+        <div class="reseaux">
+            <a href="https://instagram.com/ton_compte" target="_blank">Instagram</a>
+            <a href="https://facebook.com/ton_compte" target="_blank">Facebook</a>
+            <a href="https://tiktok.com/@ton_compte" target="_blank">TikTok</a>
+        </div>
+    </div>
+</section>
+    
+    <footer >
+        <div class="dernier">
+    
          <p class="bas">&copy; PANASH 2026</p>
 
         </div>
        
         
     </footer>
+     <aside id="panier">
+            <h2>Mon panier</h2>
+            <ul id="liste_panier"></ul>
+            <p>Total : <span id="total">0</span> FCFA </p>
+            <button id="commander">Commander par WhatsApp</button>
+            <button id="vider">vider le panier</button>
+            <button id="fermer"> X </button>
+           
+        </aside>
+        <div id="fond"></div>
     
     
 </body>
