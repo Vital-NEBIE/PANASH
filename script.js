@@ -1,13 +1,13 @@
-let wap = document.querySelectorAll(".boutton");
+let boutons_Ajouter = document.querySelectorAll(".boutton");
 let panier = JSON.parse(localStorage.getItem('panier')) || [];
 let listpan = document.getElementById('liste_panier');
 let vartotal = document.getElementById('total');
 const compteur = document.getElementById('compteur');
 let bntvider = document.getElementById('vider');
-let filt = document.querySelectorAll(".filtre");
-let doc = document.querySelectorAll(".produit");
+let boutons_Categories = document.querySelectorAll(".filtre");
+let produits = document.querySelectorAll(".produit");
 let search = document.getElementById('rechercher');
-wap.forEach(function (but) {
+boutons_Ajouter.forEach(function (but) {
     but.addEventListener('click', function () {
         let carte = but.closest(".produit");
         let nom = carte.querySelector('h3').textContent;
@@ -35,18 +35,18 @@ function afficher_panier() {
     listpan.textContent = "";
     let total = 0;
     let nbarticles = 0;
-    panier.forEach(function (parcour, indice) {
+    panier.forEach(function (article, indice) {
         let liste = document.createElement('li');
         let nomspan = document.createElement('span');
-        nomspan.textContent = parcour.nom;
+        nomspan.textContent = article.nom;
         nomspan.classList.add('nom');
         let sous = document.createElement('button');
         sous.textContent = '-';
         sous.classList.add('btn-qte');
         liste.appendChild(sous);
         sous.addEventListener('click', function () {
-            if (parcour.quantite > 1) {
-                parcour.quantite = parcour.quantite - 1;
+            if (article.quantite > 1) {
+                article.quantite = article.quantite - 1;
 
             }
             else {
@@ -55,18 +55,18 @@ function afficher_panier() {
             afficher_panier();
         })
          let comp = document.createElement('span');
-        comp.textContent = parcour.quantite;
+        comp.textContent = article.quantite;
         liste.appendChild(comp);
          let ajout = document.createElement('button');
         ajout.textContent = '+';
         ajout.classList.add('btn-qte');
         liste.appendChild(ajout);
         ajout.addEventListener('click', function () {
-            parcour.quantite = parcour.quantite + 1;
+            article.quantite = article.quantite + 1;
             afficher_panier();
         })
          let prixspan = document.createElement('span');
-        prixspan.textContent = (parcour.prix * parcour.quantite) + ' FCFA';
+        prixspan.textContent = (article.prix * article.quantite) + ' FCFA';
         prixspan.classList.add('prix-linge');
 
         let supp = document.createElement('button');
@@ -77,7 +77,7 @@ function afficher_panier() {
             panier.splice(indice, 1);
             afficher_panier();
         })
-        nbarticles = nbarticles + parcour.quantite;
+        nbarticles = nbarticles + article.quantite;
 
         
         
@@ -88,7 +88,7 @@ function afficher_panier() {
         liste.appendChild(prixspan);
         liste.appendChild(supp);
         listpan.appendChild(liste);
-        total = total + (parcour.prix * parcour.quantite);
+        total = total + (article.prix * article.quantite);
         
        
        
@@ -125,31 +125,31 @@ btncommander.addEventListener('click', function(){
     const lien = 'https://wa.me/' + numero + '?text=' + encodeURIComponent(message);
     window.open(lien, '_blank');
 })
-filt.forEach(function(tre){
+boutons_Categories.forEach(function(bouton_categorie){
     
-    tre.addEventListener('click', function(){
-        let choix = tre.dataset.filtre;
+    bouton_categorie.addEventListener('click', function(){
+        let choix = bouton_categorie.dataset.filtre;
 
-        doc.forEach(function(duit){
-            if(choix === 'tout' || duit.dataset.categorie ===  choix){
-                duit.style.display = '';
+        produits.forEach(function(produit){
+            if(choix === 'tout' || produit.dataset.categorie ===  choix){
+                produit.style.display = '';
             }
             else{
-                duit.style.display = 'none';
+                produit.style.display = 'none';
             }
         })
-        filt.forEach(function(bonj){
-            bonj.classList.remove('actif');
+        boutons_Categories.forEach(function(autre_bouton){
+            autre_bouton.classList.remove('actif');
 
         })
-        tre.classList.add('actif');
+        bouton_categorie.classList.add('actif');
 
     })
 
 })
 search.addEventListener('input', function(){
     let texte = search.value.toLowerCase();
-    doc.forEach(function(rech){
+    produits.forEach(function(rech){
         let name = rech.querySelector('h3').textContent.toLowerCase();
         if(name.includes(texte)){
             rech.style.display = '';
@@ -163,27 +163,27 @@ search.addEventListener('input', function(){
 let categorieactive = 'tout';
 let texterecherche = '';
 function afficher_filtre(){
-    doc.forEach(function(coex){
-        let nom = coex.querySelector('h3').textContent.toLowerCase();
-        let bonnecategorie = categorieactive === 'tout' || coex.dataset.categorie  === categorieactive;
+    produits.forEach(function(carte){
+        let nom = carte.querySelector('h3').textContent.toLowerCase();
+        let bonnecategorie = categorieactive === 'tout' || carte.dataset.categorie  === categorieactive;
         let bonnom = nom.includes(texterecherche);
         if(bonnecategorie && bonnom){
-            coex.style.display = '';
+            carte.style.display = '';
         }
         else{
-            coex.style.display = 'none';
+            carte.style.display = 'none';
         }
 
     })
 }
-filt.forEach(function(tre){
-    tre.addEventListener('click', function(){
-        categorieactive = tre.dataset.filtre;
-        filt.forEach(function(autre){
+boutons_Categories.forEach(function(bouton_categorie){
+    bouton_categorie.addEventListener('click', function(){
+        categorieactive = bouton_categorie.dataset.filtre;
+        boutons_Categories.forEach(function(autre){
             autre.classList.remove('actif');
 
         })
-        tre.classList.add('actif');
+        bouton_categorie.classList.add('actif');
         afficher_filtre();
     })
 })
@@ -193,10 +193,10 @@ search.addEventListener('input', function(){
 })
 let selecttri = document.getElementById('tri');
 let catalog = document.getElementById('catalogue');
-let ordre_initial = Array.from('doc');
+let ordre_initial = Array.from('produits');
 selecttri.addEventListener('change', function(){
 let choix = selecttri.value;
-let liste = Array.from(doc);
+let liste = Array.from(produits);
 
 if(choix === 'croissant'){
     liste.sort(function(a, b){
